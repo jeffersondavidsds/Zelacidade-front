@@ -17,13 +17,27 @@ export default function Formulario() {
     // Função Assíncrona para envio de dados
     const enviarDados = async (e) => {
         e.preventDefault(); //impede o recarregamento da página
-        
+
+        const novoIncidente = {
+            tipo_problema,
+            localizacao,
+            descricao,
+            prioridade,
+            nome_solicitante,
+            contato_solicitante,
+            data_registro,
+            hora_registro,
+            imagem_problema
+        }
+
+        await axios.post('https://zelacidade-8fqf.onrender.com/incidentes', novoIncidente);
+        alert("Problema Registrado com Succecsso!!")
     }
 
     return (
         <section id="form-section">
             <h2>Reportar Novo Problema</h2>
-            <form className="formulario-incidente">
+            <form onSubmit={enviarDados} className="formulario-incidente">
                 <div className="grupo-entrada">
                     <label>Tipo de Problema:</label>
                     <input type="text" className="campo-texto" valule={tipo_problema} onChange={(e) => setTipoProblema (e.target.value) } placeholder="Ex: Iluminação Pública" required />
